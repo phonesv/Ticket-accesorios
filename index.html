@@ -74,7 +74,7 @@ const LEGAL = 'Este ticket no sustituye su factura electrónica, enviada a su co
 /* ======================================= */
 
 /* Parámetros de URL = columnas de AppSheet:
-   IDPedido, Telefono, Nombre_Cliente, Nombre_Vendedor, POS, Fecha_Venta, Total_Items, Costo_Envio, Total, Tipo_Pago
+   IDPedido, Telefono, Nombre_Cliente, Nombre_Vendedor, POS, Fecha_Venta, Total_Items, Costo_Envio, Total, Tipo_Pago, Descripcion_Pago
    Ítems (tabla Ventas), una lista por columna separada por " , ":
    LVL1, LVL2, LVL3, Cantidad_Vendida, Precio_Venta, Total_Fila
    (alterno: Items = LVL1~LVL2~LVL3~Cant~Precio~TotalFila separados por |) */
@@ -87,7 +87,7 @@ const DEMO = {
   LVL1:'Case , Vidrio Templado', LVL2:'iPhone 17 Pro Max , iPhone 17 Pro Max',
   LVL3:'Green TechWoven MagSafe with Apple Animation OEM , Film Privacy',
   Cantidad_Vendida:'1 , 2', Precio_Venta:'25 , 5', Total_Fila:'25 , 10',
-  Total_Items:'35', Costo_Envio:'3.50', Total:'38.50', Tipo_Pago:'Efectivo'
+  Total_Items:'35', Costo_Envio:'3.50', Total:'38.50', Tipo_Pago:'Tasa Cero', Descripcion_Pago:'Tasa Cero - Cuscatlan - 24'
 };
 const D = hayDatos ? Object.fromEntries([...q.keys()].map(k => [k, get(k)])) : DEMO;
 
@@ -112,6 +112,9 @@ function fechaVenta(v){
   if (a > 12) return `${p2(a)}/${p2(b)}/${m[3]}`;      // ya viene día/mes/año
   return `${p2(b)}/${p2(a)}/${m[3]}`;                  // mes/día/año -> día/mes/año
 }
+
+/* La descripción del pago a veces trae " - NaN" cuando no hay meses: no se imprime */
+const limpiarPago = s => String(s || '').replace(/\s*-\s*NaN\b/gi, '').trim();
 
 /* Fecha y hora de emisión del ticket, 24 h */
 function fechaTxt(){
@@ -217,7 +220,7 @@ function modeloTicket(){
   set({ b: true, x2: true }); fila('TOTAL:', money(total)); set({ b: false, x2: false });
   sep();
 
-  filaSi('Pago:', D.Tipo_Pago);
+  filaSi('Pago:', limpiarPago(D.Descripcion_Pago) || D.Tipo_Pago);   // sin descripción, sale el tipo de pago
   sep();
 
   set({ al: 1, b: true }); ln(PIE); set({ b: false, fb: true });
