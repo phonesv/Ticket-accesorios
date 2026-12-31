@@ -75,6 +75,7 @@ const LEGAL = 'Este ticket no sustituye su factura electrónica, enviada a su co
 
 /* Parámetros de URL = columnas de AppSheet:
    IDPedido, Telefono, Nombre_Cliente, Nombre_Vendedor, POS, Fecha_Venta, Total_Items, Costo_Envio, Total, Tipo_Pago, Descripcion_Pago
+   POS (punto de venta) y Descripcion_Pago salen de la hoja Pedidos; sin Descripcion_Pago se usa Tipo_Pago
    Ítems (tabla Ventas), una lista por columna separada por " , ":
    LVL1, LVL2, LVL3, Cantidad_Vendida, Precio_Venta, Total_Fila
    (alterno: Items = LVL1~LVL2~LVL3~Cant~Precio~TotalFila separados por |) */
